@@ -1,0 +1,17 @@
+# Alpine-based image with filesystem tools for Elpan Panel
+# Provides: find, chmod, chown, setfacl
+#
+# Build: podman build -t elpan-fs-tools:latest -f Dockerfile.fs-tools .
+# Size: ~12MB
+
+FROM docker.io/library/alpine:latest
+
+RUN apk add --no-cache acl
+
+# Verify all required tools are available
+RUN command -v find && \
+    command -v chmod && \
+    command -v chown && \
+    command -v setfacl
+
+# No entrypoint - scripts will provide the command
